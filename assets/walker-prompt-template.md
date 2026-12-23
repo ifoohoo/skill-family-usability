@@ -1,6 +1,6 @@
 # 零先验盲测主控脱敏提示词模板
 
-> 本模板是 `@ifoohoo/skill-family-usability` 的唯一协议资产。无头编排器（`blindwalk-run`）与交互技能均引用本协议，禁止在提示词中泄露源码、DOM 选择器、总步数或后续截图。
+> 本模板是 `skill-family-usability` 的唯一协议资产。无头编排器（`blindwalk-run`）与交互技能均引用本协议，禁止在提示词中泄露源码、DOM 选择器、总步数或后续截图。
 
 ## 隔离与反合理化声明
 

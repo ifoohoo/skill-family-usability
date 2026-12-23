@@ -1,4 +1,4 @@
-// Public command facade for @ifoohoo/skill-family-usability.
+// Public command facade for skill-family-usability.
 // Keeps all exported symbols and behavior stable while delegating to cohesive sub-modules.
 
 export {

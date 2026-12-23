@@ -1,6 +1,6 @@
 # 零先验盲测情境身份卡模板
 
-> 本模板是 `@ifoohoo/skill-family-usability` 的唯一协议资产。所有无头编排（`blindwalk-run`）与多宿主技能文档均应引用本模板，不得另建平行身份卡规范。
+> 本模板是 `skill-family-usability` 的唯一协议资产。所有无头编排（`blindwalk-run`）与多宿主技能文档均应引用本模板，不得另建平行身份卡规范。
 
 ## 填写铁律（防剧透红线）
 

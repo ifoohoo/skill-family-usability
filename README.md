@@ -8,7 +8,7 @@
   - **轨道 2 跨帧认知盲走**：`skill-family-usability-blindwalk` 与无头编排 CLI `blindwalk-run`，覆盖零先验冷启动盲测、多栏页面联动因果抽查、不可变收据与纯函数门禁判定以及跨项目体验反模式账本。
   - **轨道 3 单帧视觉秩序挑刺**：`skill-family-usability-visual-critique` 与无头编排 CLI `critique-run`，覆盖单屏视觉主次、信息秩序与同屏状态自洽，采用四层选帧、洁净帧五条件结转、非法 JSON 重试与候选 P0/P1 二次复现确认。
 - **公开入口技能**：除两条质检轨道外，提供 `skill-family-usability-help`（能力总览）、`skill-family-usability-quickstart`（自然语言意图分流）与 `skill-family-usability-setup`（默认只读环境体检）。
-- **公开双分发路线**：采用“公开 npm 包 `@ifoohoo/skill-family-usability`（提供 `blindwalk-run`、`critique-run` 与包内协议资产 `assets/`、`schemas/`）+ 多宿主统一插件市场（分发 `skills/**` 下的五个公开 Skill）”双分发形态；多宿主 `SKILL.md` 只引用包内唯一协议资产，不重复维护平行模板、归类规则或收据 Schema。
+- **公开双分发路线**：采用“公开 npm 包 `skill-family-usability`（提供 `blindwalk-run`、`critique-run` 与包内协议资产 `assets/`、`schemas/`）+ 多宿主统一插件市场（分发 `skills/**` 下的五个公开 Skill）”双分发形态；多宿主 `SKILL.md` 只引用包内唯一协议资产，不重复维护平行模板、归类规则或收据 Schema。
 - **公开分发不等于晋升中环**：本技能族即使对外公开分发 npm 包与插件，仍**暂不纳入元生命周期三环核心矩阵，暂不挂载 `agent-method-registry` 中环槽位**；中环晋升条件保持为**至少 2 个独立 Web 业务产品真实采用（Studio 自举不计入该计数）**。
 - **职责与边界隔离**：
   - 纯 UI 审美、风格偏好或品牌调性只记 `tasteNotes`，永不进入发布阻断门禁；
@@ -22,16 +22,16 @@
 需要 Node.js >= 22：
 
 ```bash
-npm install -g @ifoohoo/skill-family-usability
+npm install -g skill-family-usability
 # 或在项目内作为开发依赖安装：
-pnpm add -D @ifoohoo/skill-family-usability
+pnpm add -D skill-family-usability
 ```
 
 <!-- release-skill:safe-first-command -->
 ## 最短安全首命令（零副作用只读）
 
 ```bash
-npx --yes @ifoohoo/skill-family-usability --help
+npx --yes skill-family-usability --help
 # 或查看单帧视觉挑刺编排 CLI 帮助：
 critique-run --help
 ```

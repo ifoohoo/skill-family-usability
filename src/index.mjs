@@ -1,4 +1,4 @@
-// Entry module of @ifoohoo/skill-family-usability.
+// Entry module of skill-family-usability.
 // Handwritten source material: the engineering kit never overwrites files under src/.
 
 export {
