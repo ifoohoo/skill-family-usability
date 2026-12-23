@@ -1,0 +1,478 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://skill-family.ifoohoo.dev/schemas/usability/receipt.schema.json",
+  "title": "Blindwalk Immutable Receipt (v1.0)",
+  "description": "Immutable evidence receipt emitted by blindwalk-run. Never mutated after creation; P0 dispositions and environment skips are recorded separately in p0-dispositions.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "targetId",
+    "scenarioId",
+    "goalId",
+    "stage",
+    "gateMode",
+    "inputsDigest",
+    "fixtureDigest",
+    "personaDigest",
+    "webCaptureVersion",
+    "blindwalkRunVersion",
+    "tier",
+    "environment",
+    "isolationLevel",
+    "fsIsolation",
+    "hostName",
+    "modelProvider",
+    "modelId",
+    "dataEgressAcknowledged",
+    "walkerLaunchArgsSummary",
+    "walkerOutcome",
+    "reviewMedia",
+    "deterministicChecks",
+    "blindwalkSummary",
+    "gateOutcome"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "targetId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scenarioId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "goalId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "stage": {
+      "type": "string",
+      "enum": [
+        "reverse_and_contract",
+        "build_test_and_verify",
+        "activate_or_publish",
+        "adhoc"
+      ]
+    },
+    "gateMode": {
+      "type": "string",
+      "enum": [
+        "off",
+        "advisory",
+        "required-p0"
+      ]
+    },
+    "inputsDigest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "fixtureDigest": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "personaDigest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "webCaptureVersion": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "blindwalkRunVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "blindwalkSkillSha256": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "tier": {
+      "type": "integer",
+      "enum": [0, 1, 2]
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "os",
+        "nodeVersion",
+        "browserName",
+        "browserVersion",
+        "cjkFontStatus"
+      ],
+      "properties": {
+        "os": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nodeVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "browserName": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "browserVersion": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cjkFontStatus": {
+          "type": "string",
+          "enum": [
+            "ok",
+            "available",
+            "missing",
+            "not-applicable",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "isolationLevel": {
+      "type": "string",
+      "enum": [
+        "L-A",
+        "L-B",
+        "L-C",
+        "L-D"
+      ]
+    },
+    "fsIsolation": {
+      "type": "string",
+      "enum": [
+        "attachment-only",
+        "read-restricted",
+        "cwd-only",
+        "n/a"
+      ]
+    },
+    "hostName": {
+      "type": "string",
+      "minLength": 1
+    },
+    "modelProvider": {
+      "type": "string",
+      "minLength": 1
+    },
+    "modelId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dataEgressAcknowledged": {
+      "type": "boolean"
+    },
+    "walkerLaunchArgsSummary": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "walkerOutcome": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "hop",
+          "outcome"
+        ],
+        "properties": {
+          "hop": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "AUTH_REQUIRED",
+              "APPROVAL_BLOCKED",
+              "TIMEOUT",
+              "INVALID_JSON"
+            ]
+          },
+          "retries": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "durationMs": {
+            "type": "number",
+            "minimum": 0
+          },
+          "detail": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "reviewMedia": {
+      "type": "string",
+      "const": "frames+metrics"
+    },
+    "deterministicChecks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "passed",
+        "captureStatus",
+        "framesCount",
+        "consoleErrorsCount",
+        "pageErrorsCount",
+        "skeletonResidualCount",
+        "protoMetaUiHazardDetected"
+      ],
+      "properties": {
+        "passed": {
+          "type": "boolean"
+        },
+        "captureStatus": {
+          "type": "string",
+          "enum": [
+            "OK",
+            "NOT_RUN",
+            "ENV_BLOCKED",
+            "JOURNEY_DRIFT",
+            "FAILED"
+          ]
+        },
+        "framesCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "consoleErrorsCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pageErrorsCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "skeletonResidualCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "protoMetaUiHazardDetected": {
+          "type": "boolean"
+        },
+        "driftMessage": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "failureReason": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "advisoryMetrics": {
+          "type": "object"
+        }
+      }
+    },
+    "blindwalkSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "totalHops",
+        "completedHops",
+        "p0Count",
+        "p1Count",
+        "p2Count",
+        "findings"
+      ],
+      "properties": {
+        "totalHops": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "completedHops": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "p0Count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "p1Count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "p2Count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "hop",
+              "severity",
+              "category",
+              "symptom",
+              "evidence"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "hop": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "severity": {
+                "type": "string",
+                "enum": [
+                  "P0",
+                  "P1",
+                  "P2"
+                ]
+              },
+              "category": {
+                "type": "string",
+                "minLength": 1
+              },
+              "verdictCode": {
+                "type": "string"
+              },
+              "symptom": {
+                "type": "string",
+                "minLength": 1
+              },
+              "evidence": {
+                "type": "string",
+                "minLength": 1
+              },
+              "frameFile": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "gateOutcome": {
+      "type": "string",
+      "enum": [
+        "PASS",
+        "BLOCKED_DETERMINISTIC",
+        "BLOCKED_P0_UNRESOLVED",
+        "ADVISORY_ONLY",
+        "ENV_NOT_RUN",
+        "ENV_BLOCKED"
+      ]
+    },
+    "reason": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "recordedAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "isolationLevel": {
+            "const": "L-D"
+          }
+        },
+        "required": ["isolationLevel"]
+      },
+      "then": {
+        "properties": {
+          "fsIsolation": {
+            "const": "n/a"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "fsIsolation": {
+            "not": {
+              "const": "n/a"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "isolationLevel": {
+            "enum": ["L-A", "L-B"]
+          }
+        },
+        "required": ["isolationLevel"]
+      },
+      "then": {
+        "properties": {
+          "fsIsolation": {
+            "const": "cwd-only"
+          }
+        }
+      }
+    }
+  ]
+}

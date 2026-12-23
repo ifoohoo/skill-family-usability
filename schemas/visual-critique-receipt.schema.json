@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://skill-family.ifoohoo.dev/schemas/usability/visual-critique-receipt.schema.json",
+  "title": "Visual Critique Immutable Receipt (v1.0)",
+  "description": "Immutable single-frame visual critique receipt emitted by critique-run. Never mutated after creation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion", "kind", "methodIdentity", "reviewerHostAndModel",
+    "selectionPolicyDigest", "selectedFramesManifestDigest", "executedFrames",
+    "carriedOverFrames", "confirmationPasses", "confirmedFindings", "pendingTriage",
+    "p2Findings", "tasteNotes", "costSummary", "gateDecision", "receiptDigest"
+  ],
+  "properties": {
+    "schemaVersion": { "type": "string", "const": "1.0" },
+    "kind": { "type": "string", "const": "skill-family-usability.visual-critique-receipt" },
+    "methodIdentity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["packageName", "exactVersion", "skillId", "skillSha256", "promptTemplateSha256"],
+      "properties": {
+        "packageName": { "type": "string", "minLength": 1 },
+        "exactVersion": { "type": "string", "minLength": 1 },
+        "skillId": { "type": "string", "const": "skill-family-usability-visual-critique" },
+        "skillSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "promptTemplateSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "reviewerHostAndModel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["adapterId", "host", "model", "isolationProof"],
+      "properties": {
+        "adapterId": {
+          "type": "string",
+          "enum": ["openai-compatible-vision", "agy-readonly", "claude-readonly", "kimi-readonly", "mock"]
+        },
+        "host": { "type": "string", "minLength": 1 },
+        "model": { "type": "string", "minLength": 1 },
+        "isolationProof": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["maxFramesPerCall", "physicalShellDisable", "shellDisableMechanism", "pathWhitelistMechanism", "perCallFreshTmpDir"],
+          "properties": {
+            "maxFramesPerCall": { "const": 1 },
+            "physicalShellDisable": { "const": true },
+            "shellDisableMechanism": { "type": "string", "minLength": 1 },
+            "pathWhitelistMechanism": { "type": "string", "minLength": 1 },
+            "perCallFreshTmpDir": { "const": true }
+          }
+        }
+      }
+    },
+    "selectionPolicyDigest": { "$ref": "#/$defs/sha256Digest" },
+    "selectedFramesManifestDigest": { "$ref": "#/$defs/sha256Digest" },
+    "executedFrames": { "type": "array", "items": { "$ref": "#/$defs/frameRecord" } },
+    "carriedOverFrames": { "type": "array", "items": { "$ref": "#/$defs/frameRecord" } },
+    "confirmationPasses": { "type": "array", "items": { "$ref": "#/$defs/confirmationPass" } },
+    "confirmedFindings": { "type": "array", "items": { "$ref": "#/$defs/findingRecord" } },
+    "pendingTriage": { "type": "array", "items": { "$ref": "#/$defs/findingRecord" } },
+    "p2Findings": { "type": "array", "items": { "$ref": "#/$defs/findingRecord" } },
+    "tasteNotes": { "type": "array", "items": { "$ref": "#/$defs/receiptTasteNote" } },
+    "costSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "totalCalls", "initialCalls", "confirmationCalls", "totalWallClockMs",
+        "avgFrameLatencyMs", "p95FrameLatencyMs", "maxFrameLatencyMs", "concurrency"
+      ],
+      "properties": {
+        "totalCalls": { "type": "integer", "minimum": 0 },
+        "initialCalls": { "type": "integer", "minimum": 0 },
+        "confirmationCalls": { "type": "integer", "minimum": 0 },
+        "totalWallClockMs": { "type": "number", "minimum": 0 },
+        "avgFrameLatencyMs": { "type": "number", "minimum": 0 },
+        "p95FrameLatencyMs": { "type": "number", "minimum": 0 },
+        "maxFrameLatencyMs": { "type": "number", "minimum": 0 },
+        "concurrency": { "type": "integer", "minimum": 1, "maximum": 16 }
+      }
+    },
+    "gateDecision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["decision", "passed", "blocked", "reason", "confirmedFindingsCount", "pendingTriageCount"],
+      "properties": {
+        "decision": { "type": "string", "enum": ["PASS", "BLOCKED"] },
+        "passed": { "type": "boolean" },
+        "blocked": { "type": "boolean" },
+        "reason": { "type": "string", "minLength": 1 },
+        "confirmedFindingsCount": { "type": "integer", "minimum": 0 },
+        "pendingTriageCount": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "receiptDigest": { "$ref": "#/$defs/sha256Digest" }
+  },
+  "$defs": {
+    "sha256Digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "findingRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["frameId", "frameHash", "severity", "zone", "symptom", "visibleEvidence", "userConsequence"],
+      "properties": {
+        "frameId": { "type": "string", "minLength": 1 },
+        "frameHash": { "type": "string", "minLength": 1 },
+        "severity": { "type": "string", "enum": ["P0", "P1", "P2"] },
+        "zone": { "type": "string", "enum": ["top", "left", "center", "right", "bottom", "overlay"] },
+        "symptom": { "type": "string", "minLength": 1 },
+        "visibleEvidence": { "type": "string", "minLength": 1 },
+        "userConsequence": { "type": "string", "minLength": 1 },
+        "confirmations": { "type": "integer", "enum": [1, 2] },
+        "confirmationStatus": { "type": "string", "enum": ["pending_triage"] }
+      }
+    },
+    "receiptTasteNote": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["frameId", "frameHash", "zone", "note"],
+      "properties": {
+        "frameId": { "type": "string", "minLength": 1 },
+        "frameHash": { "type": "string", "minLength": 1 },
+        "zone": { "type": "string", "enum": ["top", "left", "center", "right", "bottom", "overlay"] },
+        "note": { "type": "string", "minLength": 1 }
+      }
+    },
+    "confirmationPass": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["frameId", "frameHash", "severity", "zone", "symptom", "confirmations", "outcome"],
+      "properties": {
+        "frameId": { "type": "string", "minLength": 1 },
+        "frameHash": { "type": "string", "minLength": 1 },
+        "severity": { "type": "string", "enum": ["P0", "P1"] },
+        "zone": { "type": "string", "enum": ["top", "left", "center", "right", "bottom", "overlay"] },
+        "symptom": { "type": "string", "minLength": 1 },
+        "confirmations": { "type": "integer", "enum": [1, 2] },
+        "outcome": { "type": "string", "enum": ["confirmed", "pending_triage"] }
+      }
+    },
+    "frameRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "frameId", "file", "frameHash", "firstEyeFocus", "confirmedFindings",
+        "pendingTriage", "p2Findings", "tasteNotes", "confirmationPasses",
+        "callCount", "latencyMs", "carriedOver"
+      ],
+      "properties": {
+        "frameId": { "type": "string", "minLength": 1 },
+        "file": { "type": "string", "minLength": 1 },
+        "frameHash": { "type": "string", "minLength": 1 },
+        "firstEyeFocus": { "type": "string", "minLength": 1 },
+        "confirmedFindings": { "type": "array", "items": { "$ref": "#/$defs/findingRecord" } },
+        "pendingTriage": { "type": "array", "items": { "$ref": "#/$defs/findingRecord" } },
+        "p2Findings": { "type": "array", "items": { "$ref": "#/$defs/findingRecord" } },
+        "tasteNotes": { "type": "array", "items": { "$ref": "#/$defs/receiptTasteNote" } },
+        "confirmationPasses": { "type": "array", "items": { "$ref": "#/$defs/confirmationPass" } },
+        "callCount": { "type": "integer", "minimum": 1 },
+        "latencyMs": { "type": "number", "minimum": 0 },
+        "carriedOver": { "type": "boolean" }
+      }
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "1.0",
+  "title": "Blindwalk Three-Column Plain-Language Triage Rules",
+  "description": "Canonical triage mapping shared by blindwalk-run, Studio read-only panels, and multi-host SKILL.md documents.",
+  "columns": [
+    {
+      "severity": "P0",
+      "label": "会卡死/误操作",
+      "gateRole": "blocking-in-required-p0",
+      "plainDescription": "阻断主链路推进、首跳入口彻底迷失、状态跃迁断崖、无退路死胡同，或存在明显破坏性误操作风险。",
+      "verdictCodes": [
+        "[CLIFF]",
+        "[DEAD_END]",
+        "[COLLISION]",
+        "[ONTOLOGY_NARROWING]",
+        "[METRIC_CONFLICT]"
+      ],
+      "dispositionAllowed": [
+        "fixed-pending-rerun",
+        "false-positive-waived"
+      ]
+    },
+    {
+      "severity": "P1",
+      "label": "会看懵/找半天",
+      "gateRole": "advisory-in-tier0",
+      "plainDescription": "存在明显误点风险、核心词语义错位、跨栏联动因果不清或违背常见操作直觉，需多次试错才找到正确路径。",
+      "verdictCodes": [
+        "[JARGON]",
+        "[CONVENTION_DRIFT]",
+        "[AFFORDANCE_BETRAYAL]",
+        "[ANATOMY_DRIFT]",
+        "[TELEGRAPHIC_JARGON]"
+      ],
+      "dispositionAllowed": []
+    },
+    {
+      "severity": "P2",
+      "label": "仅界面观感",
+      "gateRole": "advisory-only",
+      "plainDescription": "局部用词微摩擦、次级控件视觉层次或间距观感建议，不影响核心任务理解与完成。",
+      "verdictCodes": [
+        "[VISUAL_CLIPPING]",
+        "[VISUAL_NOISE_OR_FLAT]"
+      ],
+      "dispositionAllowed": []
+    }
+  ],
+  "antiPatchRules": [
+    "不得将“在按钮旁加一行灰色解释小字”或“加首次引导气泡”作为 P0/P1 的主要修复方案。",
+    "修复应指向命名契约统一、入口合并收敛、状态边界重切或显式逆向退回协议。"
+  ]
+}
